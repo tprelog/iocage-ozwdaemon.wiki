@@ -1,9 +1,17 @@
-## Install requirements
+## Create a new jail for ozwdaemon
+- *This jail requires a [pre-existing custom devfs_ruleset][rule_set]*
+- This example will `--name` the jail `ozwdaemon`
 ```
+iocage create -r 11.3-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 devfs_ruleset=99 --name ozwdaemon
+```
+## Install requirements
+- Connect to the jail console and install some dependencies
+```
+iocage console ozwdaemon
 pkg install bash cmake curl gcc git-lite gmake libunwind pkgconf qt5-core qt5-buildtools qt5-qmake qt5-remoteobjects qt5-websockets rapidjson
 ```
 
-**clone - build - install `qtmqtt`**
+- clone - build - install `qtmqtt`
 ```
 git clone -b 5.13 https://github.com/qt/qtmqtt.git \
   && cd qtmqtt \
@@ -11,7 +19,7 @@ git clone -b 5.13 https://github.com/qt/qtmqtt.git \
   && make && make install && cd ../
 ```
 
-**clone - build - install `open-zwave`**
+- clone - build - install `open-zwave`
 ```
 git clone https://github.com/OpenZWave/open-zwave.git \
   && cd open-zwave \
@@ -57,3 +65,4 @@ ozwdaemon --help
 
 https://github.com/tprelog/iocage-ozwdaemon/blob/master/overlay/usr/local/etc/rc.d/ozwdaemon
 
+[rule_set]: https://github.com/tprelog/iocage-homeassistant/wiki/Using-a-USB-Z-Wave-or-Zigbee-controller
