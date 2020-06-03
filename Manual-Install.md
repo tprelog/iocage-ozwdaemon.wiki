@@ -1,0 +1,59 @@
+## Install requirements
+```
+pkg install bash cmake curl gcc git-lite gmake libunwind pkgconf qt5-core qt5-buildtools qt5-qmake qt5-remoteobjects qt5-websockets rapidjson
+```
+
+**clone - build - install `qtmqtt`**
+```
+git clone -b 5.13 https://github.com/qt/qtmqtt.git \
+  && cd qtmqtt \
+  && /usr/local/lib/qt5/bin/qmake QT_BUILD_PARTS="libs tools" \
+  && make && make install && cd ../
+```
+
+**clone - build - install `open-zwave`**
+```
+git clone https://github.com/OpenZWave/open-zwave.git \
+  && cd open-zwave \
+  && make && make install && cd ../
+```
+
+## Installing ozwdaemon
+I needed these two changes for FreeBSD
+- edit: `qt-openzwave.pri` -- Change `-Wno-deprecated-copy` >> `-Wno-deprecated`
+- edit: `qt-ozwdaemon/Makefile` -- Remove `-lresolv`
+
+The following command will make these changes using `sed`
+
+**clone - build - install `ozwdaemon`**
+```
+BUILDNUMBER=0
+
+git clone https://github.com/OpenZWave/qt-openzwave.git \
+  && cd qt-openzwave \
+  && sed -i .orig 's|-Wno-deprecated-copy|-Wno-deprecated|g' qt-openzwave.pri \
+  && /usr/local/lib/qt5/bin/qmake -r "BUILDNUMBER=$BUILDNUMBER" \
+  && sed -i .orig 's| -lresolv||g' qt-ozwdaemon/Makefile \
+  && make && make install && cd ../
+```
+
+**create a link to the open-zwave configuration**
+```
+ln -s ../usr/local/etc/openzwave config
+```
+
+**basic command to run `ozwdaemon`**
+```
+ozwdaemon --config-dir /root/config --user-dir /root/config -s /dev/cuaU0 --mqtt-server 192.168.10.15
+```
+
+**See also**
+```
+ozwdaemon --help
+```
+
+### Running as a service ( auto-start on boot )
+- more information coming soon
+
+https://github.com/tprelog/iocage-ozwdaemon/blob/master/overlay/usr/local/etc/rc.d/ozwdaemon
+
