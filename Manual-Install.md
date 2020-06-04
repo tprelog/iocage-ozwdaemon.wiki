@@ -45,28 +45,25 @@ git clone https://github.com/OpenZWave/qt-openzwave.git /usr/local/src/qt-openzw
   && make && make install && cd
 ```
 
-**create a link to the open-zwave configuration**
+**Create a link to the open-zwave configuration.**
 ```
 ln -s ../usr/local/etc/openzwave config
 ```
 
-**run `ozwdaemon` from the console**
-- Example command
+**Run `ozwdaemon` from the console.**
 ```
-ozwdaemon --config-dir /root/config --user-dir /root/config -s /dev/cuaU0 --mqtt-server 192.168.10.15
+ozwdaemon -s /dev/cuaU0 --mqtt-server 192.168.10.15
 ```
-
 - See also
 ```
 ozwdaemon --help
 ```
 
-### Running as a service ( auto-start on boot )
-- more information coming soon
-
-https://github.com/tprelog/iocage-ozwdaemon/blob/master/overlay/usr/local/etc/rc.d/ozwdaemon
+### Running ozwdaemon as a service
+- [Autostart using rc service script][init]
 
 [rule_set]: https://github.com/tprelog/iocage-homeassistant/wiki/Using-a-USB-Z-Wave-or-Zigbee-controller
+[init]: https://github.com/tprelog/iocage-ozwdaemon/wiki/Autostart-using-rc-service-script
 
 ---
 
