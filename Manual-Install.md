@@ -8,22 +8,22 @@ iocage create -r 11.3-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=
 - Connect to the jail console and install some dependencies
 ```
 iocage console ozwdaemon
-pkg install bash cmake curl gcc git-lite gmake libunwind pkgconf qt5-core qt5-buildtools qt5-qmake qt5-remoteobjects qt5-websockets rapidjson
+pkg install -y bash cmake curl gcc git-lite gmake libunwind pkgconf qt5-core qt5-buildtools qt5-qmake qt5-remoteobjects qt5-websockets rapidjson
 ```
 
 - clone - build - install `qtmqtt`
 ```
-git clone -b 5.13 https://github.com/qt/qtmqtt.git \
-  && cd qtmqtt \
+git clone -b 5.13 https://github.com/qt/qtmqtt.git /usr/local/src/qtmqtt \
+  && cd /usr/local/src/qtmqtt \
   && /usr/local/lib/qt5/bin/qmake QT_BUILD_PARTS="libs tools" \
-  && make && make install && cd ../
+  && make && make install && cd
 ```
 
 - clone - build - install `open-zwave`
 ```
-git clone https://github.com/OpenZWave/open-zwave.git \
-  && cd open-zwave \
-  && make && make install && cd ../
+git clone https://github.com/OpenZWave/open-zwave.git /usr/local/src/open-zwave \
+  && cd /usr/local/src/open-zwave \
+  && make && make install && cd
 ```
 
 ## Installing ozwdaemon
@@ -35,14 +35,14 @@ The following command will make these changes using `sed`
 
 **clone - build - install `ozwdaemon`**
 ```
-BUILDNUMBER=0
+setenv BUILDNUMBER 0
 
-git clone https://github.com/OpenZWave/qt-openzwave.git \
-  && cd qt-openzwave \
+git clone https://github.com/OpenZWave/qt-openzwave.git /usr/local/src/qt-openzwave \
+  && cd /usr/local/src/qt-openzwave \
   && sed -i .orig 's|-Wno-deprecated-copy|-Wno-deprecated|g' qt-openzwave.pri \
   && /usr/local/lib/qt5/bin/qmake -r "BUILDNUMBER=$BUILDNUMBER" \
   && sed -i .orig 's| -lresolv||g' qt-ozwdaemon/Makefile \
-  && make && make install && cd ../
+  && make && make install && cd
 ```
 
 **create a link to the open-zwave configuration**
