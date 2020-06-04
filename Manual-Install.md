@@ -60,10 +60,10 @@ ozwdaemon --help
 ```
 
 ### Running ozwdaemon as a service
-- [Autostart using rc service script][init]
+- [Autostart using rc init script][init]
 
 [rule_set]: https://github.com/tprelog/iocage-homeassistant/wiki/Using-a-USB-Z-Wave-or-Zigbee-controller
-[init]: https://github.com/tprelog/iocage-ozwdaemon/wiki/Autostart-using-rc-service-script
+[init]: https://github.com/tprelog/iocage-ozwdaemon/wiki/Autostart-using-rc-init-script
 
 ---
 
