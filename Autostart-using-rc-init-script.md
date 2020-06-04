@@ -63,5 +63,5 @@ service ozwdaemon restart
 ```
 
 [ozw_init]: https://github.com/tprelog/iocage-ozwdaemon/blob/master/overlay/usr/local/etc/rc.d/ozwdaemon
-[init_L24]: https://github.com/tprelog/iocage-ozwdaemon/blob/master/overlay/usr/local/etc/rc.d/ozwdaemon#L24
+[init_L24]: https://github.com/tprelog/iocage-ozwdaemon/blob/master/overlay/usr/local/etc/rc.d/ozwdaemon#L20
 [ozw_profile]: https://github.com/tprelog/iocage-ozwdaemon/blob/master/overlay/root/.ozw_profile
