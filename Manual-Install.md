@@ -50,12 +50,13 @@ git clone https://github.com/OpenZWave/qt-openzwave.git /usr/local/src/qt-openzw
 ln -s ../usr/local/etc/openzwave config
 ```
 
-**basic command to run `ozwdaemon`**
+**run `ozwdaemon` from the console**
+- Example command
 ```
 ozwdaemon --config-dir /root/config --user-dir /root/config -s /dev/cuaU0 --mqtt-server 192.168.10.15
 ```
 
-**See also**
+- See also
 ```
 ozwdaemon --help
 ```
@@ -66,3 +67,44 @@ ozwdaemon --help
 https://github.com/tprelog/iocage-ozwdaemon/blob/master/overlay/usr/local/etc/rc.d/ozwdaemon
 
 [rule_set]: https://github.com/tprelog/iocage-homeassistant/wiki/Using-a-USB-Z-Wave-or-Zigbee-controller
+
+---
+
+## Getting Updates
+ 
+- Update system packages
+```
+iocage console ozwdaemon
+pkg update && pkg upgrade
+```
+
+- Update `qtmqtt`
+```
+git -C /usr/local/src/qtmqtt pull
+cd /usr/local/src/qtmqtt
+/usr/local/lib/qt5/bin/qmake -r
+make distclean
+/usr/local/lib/qt5/bin/qmake QT_BUILD_PARTS="libs tools"
+make && make install && cd
+```
+
+- Update `open-zwave`
+```
+git -C /usr/local/src/open-zwave pull
+cd /usr/local/src/open-zwave
+make clean
+make && make install && cd
+```
+
+- Update `ozwdaemon`
+```
+setenv BUILDNUMBER 0
+git -C /usr/local/src/qt-openzwave pull
+cd /usr/local/src/qt-openzwave
+/usr/local/lib/qt5/bin/qmake -r
+make distclean
+sed -i .orig 's|-Wno-deprecated-copy|-Wno-deprecated|g' qt-openzwave.pri
+/usr/local/lib/qt5/bin/qmake -r "BUILDNUMBER=$BUILDNUMBER"
+sed -i .orig 's| -lresolv||g' qt-ozwdaemon/Makefile
+make && make install && cd
+```
