@@ -45,14 +45,9 @@ git clone https://github.com/OpenZWave/qt-openzwave.git /usr/local/src/qt-openzw
   && make && make install && cd
 ```
 
-**Create a link to the open-zwave configuration.**
+**Running `ozwdaemon` from the console.**
 ```
-ln -s ../usr/local/etc/openzwave config
-```
-
-**Run `ozwdaemon` from the console.**
-```
-ozwdaemon -s /dev/cuaU0 --mqtt-server 192.168.10.15
+ozwdaemon -s /dev/cuaU0 -c /usr/local/etc/openzwave -u /root --mqtt-server 192.168.10.15
 ```
 - See also
 ```
@@ -60,7 +55,7 @@ ozwdaemon --help
 ```
 
 ### Running ozwdaemon as a service
-- [Autostart using rc init script][init]
+- [Autostart and using the rc service script][init]
 
 [rule_set]: https://github.com/tprelog/iocage-homeassistant/wiki/Using-a-USB-Z-Wave-or-Zigbee-controller
 [init]: https://github.com/tprelog/iocage-ozwdaemon/wiki/Autostart-using-rc-init-script
@@ -77,31 +72,32 @@ pkg update && pkg upgrade
 
 - Update `qtmqtt`
 ```
-git -C /usr/local/src/qtmqtt pull
-cd /usr/local/src/qtmqtt
-/usr/local/lib/qt5/bin/qmake -r
-make distclean
-/usr/local/lib/qt5/bin/qmake QT_BUILD_PARTS="libs tools"
-make && make install && cd
+cd /usr/local/src/qtmqtt \
+  && /usr/local/lib/qt5/bin/qmake -r \
+  && make distclean \
+  && git pull \
+  && /usr/local/lib/qt5/bin/qmake QT_BUILD_PARTS="libs tools" \
+  && make && make install && cd
 ```
 
 - Update `open-zwave`
 ```
-git -C /usr/local/src/open-zwave pull
-cd /usr/local/src/open-zwave
-make clean
-make && make install && cd
+cd /usr/local/src/open-zwave \
+  && make clean \
+  && git pull \
+  && make && make install && cd
 ```
 
 - Update `ozwdaemon`
 ```
 setenv BUILDNUMBER 0
-git -C /usr/local/src/qt-openzwave pull
-cd /usr/local/src/qt-openzwave
-/usr/local/lib/qt5/bin/qmake -r
-make distclean
-sed -i .orig 's|-Wno-deprecated-copy|-Wno-deprecated|g' qt-openzwave.pri
-/usr/local/lib/qt5/bin/qmake -r "BUILDNUMBER=$BUILDNUMBER"
-sed -i .orig 's| -lresolv||g' qt-ozwdaemon/Makefile
-make && make install && cd
+
+cd /usr/local/src/qt-openzwave \
+  && /usr/local/lib/qt5/bin/qmake -r \
+  && make distclean \
+  && git pull \
+  && sed -i .orig 's|-Wno-deprecated-copy|-Wno-deprecated|g' qt-openzwave.pri \
+  && /usr/local/lib/qt5/bin/qmake -r "BUILDNUMBER=$BUILDNUMBER" \
+  && sed -i .orig 's| -lresolv||g' qt-ozwdaemon/Makefile \
+  && make && make install && cd
 ```
