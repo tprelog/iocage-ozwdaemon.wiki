@@ -1,4 +1,4 @@
-**Pages**
+**Links**
 ---
 
 [Home](https://github.com/tprelog/iocage-ozwdaemon/wiki)
