@@ -15,7 +15,7 @@ pkg install -y bash cmake curl gcc git-lite gmake libunwind pkgconf qt5-core qt5
 ```
 git clone -b 5.13 https://github.com/qt/qtmqtt.git /usr/local/src/qtmqtt \
   && cd /usr/local/src/qtmqtt \
-  && /usr/local/lib/qt5/bin/qmake QT_BUILD_PARTS="libs tools" \
+  && /usr/local/lib/qt5/bin/qmake QT_BUILD_PARTS="libs tools" CONFIG+=release \
   && make && make install && cd
 ```
 
@@ -40,7 +40,7 @@ setenv BUILDNUMBER 0
 git clone https://github.com/OpenZWave/qt-openzwave.git /usr/local/src/qt-openzwave \
   && cd /usr/local/src/qt-openzwave \
   && sed -i .orig 's|-Wno-deprecated-copy|-Wno-deprecated|g' qt-openzwave.pri \
-  && /usr/local/lib/qt5/bin/qmake -r "BUILDNUMBER=$BUILDNUMBER" \
+  && /usr/local/lib/qt5/bin/qmake -r CONFIG+=release "BUILDNUMBER=$BUILDNUMBER" \
   && sed -i .orig 's| -lresolv||g' qt-ozwdaemon/Makefile \
   && make && make install && cd
 ```
@@ -76,7 +76,7 @@ cd /usr/local/src/qtmqtt \
   && /usr/local/lib/qt5/bin/qmake -r \
   && make distclean \
   && git pull \
-  && /usr/local/lib/qt5/bin/qmake QT_BUILD_PARTS="libs tools" \
+  && /usr/local/lib/qt5/bin/qmake QT_BUILD_PARTS="libs tools" CONFIG+=release \
   && make && make install && cd
 ```
 
@@ -97,7 +97,7 @@ cd /usr/local/src/qt-openzwave \
   && make distclean \
   && git pull \
   && sed -i .orig 's|-Wno-deprecated-copy|-Wno-deprecated|g' qt-openzwave.pri \
-  && /usr/local/lib/qt5/bin/qmake -r "BUILDNUMBER=$BUILDNUMBER" \
+  && /usr/local/lib/qt5/bin/qmake -r CONFIG+=release "BUILDNUMBER=$BUILDNUMBER" \
   && sed -i .orig 's| -lresolv||g' qt-ozwdaemon/Makefile \
   && make && make install && cd
 ```
