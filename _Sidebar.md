@@ -10,8 +10,10 @@
 
 [Running as a Service](https://github.com/tprelog/iocage-ozwdaemon/wiki/autostart-and-rc-service#running-ozwdaemon-as-a-service)
 
-**Home Assistant Community Guides**
-- [Get OpenZWave Beta working][ha_forum_ozw]
+---
+
+**Home Assistant Community**
+- [Get Open ZWave Working][ha_forum_ozw]
 
 [ha_forum_ozw]: https://community.home-assistant.io/t/get-openzwave-beta-working/200121?u=troy
 
