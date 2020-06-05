@@ -27,8 +27,8 @@ git clone https://github.com/OpenZWave/open-zwave.git /usr/local/src/open-zwave 
 ```
 
 ## Installing ozwdaemon
-I needed these two changes for FreeBSD
-- edit: `qt-openzwave.pri` -- Change `-Wno-deprecated-copy` >> `-Wno-deprecated`
+I needed the following changes to build this on FreeNAS/FreeBSD 11.3-RELEASE
+- edit: `qt-openzwave.pri` -- Change `-Wno-deprecated-copy` to `-Wno-deprecated`
 - edit: `qt-ozwdaemon/Makefile` -- Remove `-lresolv`
 
 The following command will make these changes using `sed`
