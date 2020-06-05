@@ -3,6 +3,8 @@
 
 [Home](https://github.com/tprelog/iocage-ozwdaemon/wiki)
 
+
+**Manual Guide**  
 [Installation](https://github.com/tprelog/iocage-ozwdaemon/wiki/Manual-Guide#create-a-new-jail-for-ozwdaemon)  
 [Updating](https://github.com/tprelog/iocage-ozwdaemon/wiki/Manual-Guide#getting-updates)  
 
