@@ -45,7 +45,7 @@ git clone https://github.com/OpenZWave/qt-openzwave.git /usr/local/src/qt-openzw
   && make && make install && cd
 ```
 
-**Running `ozwdaemon` from the console.**
+**Running `ozwdaemon` from the console**
 ```
 ozwdaemon -s /dev/cuaU0 -c /usr/local/etc/openzwave -u /root --mqtt-server 192.168.10.15
 ```
