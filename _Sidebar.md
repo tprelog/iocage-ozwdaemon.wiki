@@ -13,7 +13,7 @@
 ---
 
 **Home Assistant Community**
-- [Get Open ZWave Working][ha_forum_ozw]
+[Get Open ZWave (beta) Working][ha_forum_ozw]
 
 [ha_forum_ozw]: https://community.home-assistant.io/t/get-openzwave-beta-working/200121?u=troy
 
