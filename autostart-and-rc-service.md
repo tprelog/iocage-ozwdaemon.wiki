@@ -1,6 +1,6 @@
 ## Running ozwdaemon as a service
 
-**Download the latest rc init script**
+**Download the latest rc service script**
 - [`/usr/local/etc/rc.d/ozwdaemon`][ozw_init]
 - Make it executable
 ```
