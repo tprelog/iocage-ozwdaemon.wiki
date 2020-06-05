@@ -1,0 +1,8 @@
+**MENU**
+
+[Home](https://github.com/tprelog/iocage-ozwdaemon/wiki)
+
+[Installation](https://github.com/tprelog/iocage-ozwdaemon/wiki/Manual-Guide#create-a-new-jail-for-ozwdaemon)  
+[Updating](https://github.com/tprelog/iocage-ozwdaemon/wiki/Manual-Guide#getting-updates)  
+
+[Running as a Service](https://github.com/tprelog/iocage-ozwdaemon/wiki/autostart-and-rc-service#running-ozwdaemon-as-a-service)  
