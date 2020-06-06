@@ -1,4 +1,8 @@
-**Manual Installation and Update Guide for ozwdaemon on FreeNAS/FreeBSD**
+[rule_set]: https://github.com/tprelog/iocage-homeassistant/wiki/Using-a-USB-Z-Wave-or-Zigbee-controller
+[ozw_rc]: https://github.com/tprelog/iocage-ozwdaemon/wiki/autostart-and-rc-service#running-ozwdaemon-as-a-service
+
+
+**Manual Installation and Update Guide for ozwdaemon on FreeNAS 11.3**
 
 ## Create a new jail for ozwdaemon
 - *This jail requires a [pre-existing custom devfs_ruleset][rule_set]*
@@ -29,7 +33,7 @@ git clone https://github.com/OpenZWave/open-zwave.git /usr/local/src/open-zwave 
 ```
 
 ## Installing ozwdaemon
-I needed the following changes to build this on FreeNAS/FreeBSD 11.3-RELEASE
+I needed the following changes to build this on FreeNAS ( FreeBSD 11.3-RELEASE )
 - edit: `qt-openzwave.pri` -- Change `-Wno-deprecated-copy` to `-Wno-deprecated`
 - edit: `qt-ozwdaemon/Makefile` -- Remove `-lresolv`
 
@@ -47,22 +51,13 @@ git clone https://github.com/OpenZWave/qt-openzwave.git /usr/local/src/qt-openzw
   && make && make install && cd
 ```
 
-**Running `ozwdaemon` from the console**
-```
+## Running ozwdaemon
+- **[`ozwdaemon` as a service][ozw_rc]**
+- `ozwdaemon` from the command line
+```bash
 ozwdaemon -s /dev/cuaU0 -c /usr/local/etc/openzwave -u /root --mqtt-server 192.168.10.15
+ozwdaemon --help  # To show more options
 ```
-- See also
-```
-ozwdaemon --help
-```
-
-### Running ozwdaemon as a service
-- [Autostart and using the rc service script][init]
-
-[rule_set]: https://github.com/tprelog/iocage-homeassistant/wiki/Using-a-USB-Z-Wave-or-Zigbee-controller
-[init]: https://github.com/tprelog/iocage-ozwdaemon/wiki/Autostart-using-rc-init-script
-
----
 
 ## Getting Updates
  
