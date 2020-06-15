@@ -21,7 +21,7 @@ pkg install -y bash cmake curl gcc git-lite gmake libunwind pkgconf qt5-core qt5
 ```
 git clone -b 5.13 https://github.com/qt/qtmqtt.git /usr/local/src/qtmqtt \
   && cd /usr/local/src/qtmqtt \
-  && /usr/local/lib/qt5/bin/qmake QT_BUILD_PARTS="libs tools" CONFIG+=release \
+  && /usr/local/lib/qt5/bin/qmake QT_BUILD_PARTS="libs tools" \
   && make && make install && cd
 ```
 
@@ -33,21 +33,20 @@ git clone https://github.com/OpenZWave/open-zwave.git /usr/local/src/open-zwave 
 ```
 
 ## Installing ozwdaemon
-I needed the following changes to build this on FreeNAS ( FreeBSD 11.3-RELEASE )
+I needed the following change to build this on FreeNAS ( FreeBSD 11.3-RELEASE )
 - edit: `qt-openzwave.pri` -- Change `-Wno-deprecated-copy` to `-Wno-deprecated`
-- edit: `qt-ozwdaemon/Makefile` -- Remove `-lresolv`
 
-The following command will make these changes using `sed`
+The following command will make this change using `sed`
 
 **clone - build - install `ozwdaemon`**
 ```
-setenv BUILDNUMBER 0
+setenv LD_LIBRARY_PATH "/usr/local/lib:/usr/local/lib64" \
+  && setenv BUILDNUMBER 0
 
 git clone https://github.com/OpenZWave/qt-openzwave.git /usr/local/src/qt-openzwave \
   && cd /usr/local/src/qt-openzwave \
   && sed -i .orig 's|-Wno-deprecated-copy|-Wno-deprecated|g' qt-openzwave.pri \
-  && /usr/local/lib/qt5/bin/qmake -r CONFIG+=release "BUILDNUMBER=$BUILDNUMBER" \
-  && sed -i .orig 's| -lresolv||g' qt-ozwdaemon/Makefile \
+  && /usr/local/lib/qt5/bin/qmake "BUILDNUMBER=$BUILDNUMBER" \
   && make && make install && cd
 ```
 
@@ -73,7 +72,7 @@ cd /usr/local/src/qtmqtt \
   && /usr/local/lib/qt5/bin/qmake -r \
   && make distclean \
   && git pull \
-  && /usr/local/lib/qt5/bin/qmake QT_BUILD_PARTS="libs tools" CONFIG+=release \
+  && /usr/local/lib/qt5/bin/qmake QT_BUILD_PARTS="libs tools" \
   && make && make install && cd
 ```
 
@@ -87,14 +86,14 @@ cd /usr/local/src/open-zwave \
 
 - Update `ozwdaemon`
 ```
-setenv BUILDNUMBER 0
+setenv LD_LIBRARY_PATH "/usr/local/lib:/usr/local/lib64" \
+  && setenv BUILDNUMBER 0
 
 cd /usr/local/src/qt-openzwave \
   && /usr/local/lib/qt5/bin/qmake -r \
   && make distclean \
   && git pull \
   && sed -i .orig 's|-Wno-deprecated-copy|-Wno-deprecated|g' qt-openzwave.pri \
-  && /usr/local/lib/qt5/bin/qmake -r CONFIG+=release "BUILDNUMBER=$BUILDNUMBER" \
-  && sed -i .orig 's| -lresolv||g' qt-ozwdaemon/Makefile \
+  && /usr/local/lib/qt5/bin/qmake "BUILDNUMBER=$BUILDNUMBER" \
   && make && make install && cd
 ```
