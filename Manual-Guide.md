@@ -47,7 +47,7 @@ git clone https://github.com/OpenZWave/qt-openzwave.git /usr/local/src/qt-openzw
   && cd /usr/local/src/qt-openzwave \
   && sed -i .orig 's|-Wno-deprecated-copy|-Wno-deprecated|g' qt-openzwave.pri \
   && /usr/local/lib/qt5/bin/qmake "BUILDNUMBER=$BUILDNUMBER" \
-  && sed -i .orig 's| -lresolv|g' qt-ozwdaemon/Makefile \
+  && sed -i .orig 's| -lresolv||g' qt-ozwdaemon/Makefile \
   && make && make install && cd
 ```
 
