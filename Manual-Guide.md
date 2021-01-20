@@ -8,7 +8,7 @@
 - *This jail requires a [pre-existing custom devfs_ruleset][rule_set]*
 - This example will `--name` the jail `ozwdaemon`
 ```
-iocage create -r 11.3-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 devfs_ruleset=99 --name ozwdaemon
+iocage create -r 12.2-RELEASE dhcp=on bpf=yes vnet=on boot=on allow_raw_sockets=1 devfs_ruleset=99 --name ozwdaemon
 ```
 ## Install requirements
 - Connect to the jail console and install some dependencies
