@@ -2,7 +2,7 @@
 [ozw_rc]: https://github.com/tprelog/iocage-ozwdaemon/wiki/autostart-and-rc-service#running-ozwdaemon-as-a-service
 
 
-**Manual Installation and Update Guide for ozwdaemon on FreeNAS 11.3**
+**Manual Installation and Update Guide for ozwdaemon on TrueNAS Core**
 
 ## Create a new jail for ozwdaemon
 - *This jail requires a [pre-existing custom devfs_ruleset][rule_set]*
