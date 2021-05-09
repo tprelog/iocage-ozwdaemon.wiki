@@ -2,11 +2,11 @@
 
 ##### :warning: _This is an unofficial build is no longer actively maintained_
 
-**Z-Wave JS is now the recommend Z-Wave integration for Home Assistant**
+**Z-Wave JS has become the recommend Z-Wave integration for Home Assistant**
 - https://www.home-assistant.io/integrations/zwave_js
 
 
-**You may now consider using Z-Wave JS to MQTT instead**
+**You should consider using Z-Wave JS to MQTT instead**
 - Includes Z-Wave JS Server (Using MQTT is optional)
 - Check TrueNAS Community Plugins on your NAS for easy installation
 - https://github.com/tprelog/iocage-zwavejs2mqtt
