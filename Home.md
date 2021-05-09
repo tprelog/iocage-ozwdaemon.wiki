@@ -1,6 +1,6 @@
 ## Create an iocage jail running [ozwdaemon][ozw]
 
-##### :warning: _This is an unofficial build is no longer actively maintained_
+##### :warning: _This unofficial build is no longer actively maintained_
 
 **Z-Wave JS has become the recommend Z-Wave integration for Home Assistant**
 - https://www.home-assistant.io/integrations/zwave_js
